@@ -1,0 +1,43 @@
+name: Tests and regression gate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check src tests examples
+      - run: mypy
+      - run: python -m pytest -q --cov=llm_regression_gate --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90
+      - run: python -m build
+      - name: Dogfood the installed CLI
+        shell: bash
+        run: |
+          mkdir -p reports
+          llm-gate examples/baseline.jsonl examples/candidate_pass.jsonl --json-out reports/pass.json --markdown-out reports/pass.md --github-summary
+          result=0
+          llm-gate examples/baseline.jsonl examples/candidate_regression.jsonl --json-out reports/regression.json --markdown-out reports/regression.md --github-summary || result=$?
+          test "$result" -eq 1
+          result=0
+          llm-gate examples/baseline_metrics.jsonl examples/candidate_metrics.jsonl --config examples/policy.json --json-out reports/metrics.json --markdown-out reports/metrics.md --github-summary || result=$?
+          test "$result" -eq 1
+          result=0
+          llm-gate examples/baseline.jsonl examples/does-not-exist.jsonl || result=$?
+          test "$result" -eq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-reports-${{ matrix.python-version }}
+          path: |
+            reports/
+            coverage.xml
+            dist/
