@@ -1,0 +1,12 @@
+{
+  "margin": 0.03,
+  "confidence": 0.95,
+  "resamples": 2000,
+  "min_cases": 20,
+  "seed": 42,
+  "metrics": {
+    "latency_ms": {"margin": 20, "severity": "warn"},
+    "cost_usd": {"margin": 0.001, "severity": "fail"},
+    "passed": {"margin": 0.05, "severity": "fail"}
+  }
+}

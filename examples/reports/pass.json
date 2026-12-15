@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "policy": {
+    "margin": 0.03,
+    "confidence": 0.95,
+    "resamples": 2000,
+    "min_cases": 20,
+    "seed": 42
+  },
+  "overall": {
+    "n": 120,
+    "baseline_mean": 0.7,
+    "candidate_mean": 0.7200000000000001,
+    "delta": 0.019999999999999997,
+    "lower_bound": 0.019999999999999987,
+    "status": "PASS"
+  },
+  "slices": {
+    "coding": {
+      "n": 40,
+      "baseline_mean": 0.7,
+      "candidate_mean": 0.72,
+      "delta": 0.019999999999999997,
+      "lower_bound": 0.019999999999999983,
+      "status": "PASS"
+    },
+    "factuality": {
+      "n": 40,
+      "baseline_mean": 0.7,
+      "candidate_mean": 0.72,
+      "delta": 0.019999999999999997,
+      "lower_bound": 0.019999999999999983,
+      "status": "PASS"
+    },
+    "reasoning": {
+      "n": 40,
+      "baseline_mean": 0.7,
+      "candidate_mean": 0.72,
+      "delta": 0.019999999999999997,
+      "lower_bound": 0.019999999999999983,
+      "status": "PASS"
+    }
+  }
+}
