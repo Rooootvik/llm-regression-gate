@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — proposed release
+## 0.2.0
 
 - Correct the percentile rank calculation at exact decimal confidence boundaries.
 - Validate direct Python API cases and policies; reject ambiguous JSON object keys.
